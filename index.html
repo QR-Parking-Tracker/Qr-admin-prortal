@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin &amp; Gate Portal | Smart Vehicle Parking</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Top Header with Tricolor Border -->
+  <header>
+    <div class="brand">
+      <h1>🛡️ Admin &amp; Gate Portal</h1>
+      <span class="badge-india">🇮🇳 Smart Mobility</span>
+    </div>
+    <div class="header-meta">
+      <span id="who"></span>
+      <span id="clock"></span>
+      <button id="logout" hidden>Logout</button>
+    </div>
+  </header>
+
+  <!-- Staff & Admin Login View -->
+  <main id="login" class="auth-shell">
+    <section class="auth-card stack">
+      <h3>Staff &amp; Admin Sign In</h3>
+      <label class="field-label" for="le">Email Address</label>
+      <input id="le" type="email" placeholder="admin@park.com or staff@park.com" autocomplete="email">
+      <label class="field-label" for="lp">Password</label>
+      <input id="lp" type="password" placeholder="Enter your password" autocomplete="current-password">
+      <button id="loginBtn" type="button">Sign In to Portal</button>
+    </section>
+  </main>
+
+  <!-- Admin & Gate Dashboard View -->
+  <main id="app" hidden>
+    <section class="wide">
+      <div id="stats"></div>
+    </section>
+
+    <section class="wide">
+      <div class="section-head">
+        <h3>Live Parking Slots</h3>
+        <span class="hint-text">Auto-refreshes every 3s</span>
+      </div>
+      <div class="grid" id="slots"></div>
+    </section>
+
+    <section id="scanBox" class="stack">
+      <h3>Gate Scanner</h3>
+      <label class="field-label" for="action">Gate Direction</label>
+      <select id="action">
+        <option value="entry">Entry Gate</option>
+        <option value="exit">Exit Gate</option>
+      </select>
+      <button id="camBtn" type="button">Start Camera</button>
+      <div id="reader"></div>
+      <label class="field-label" for="code">Manual Booking Code</label>
+      <input id="code" placeholder="Or type the booking code">
+      <button id="codeBtn" type="button">Verify Code</button>
+    </section>
+
+    <section id="utilBox">
+      <h3>Utilization</h3>
+      <div id="donut"><span id="pct">0%</span></div>
+      <p id="types"></p>
+    </section>
+
+    <section class="wide" id="histBox">
+      <h3>Recent Activity &amp; Payments</h3>
+      <div class="table-wrap">
+        <table id="hist"></table>
+      </div>
+    </section>
+
+    <section class="wide" id="adminBox">
+      <h3>Admin Panel</h3>
+      <div class="inline-form">
+        <input id="newSlot" placeholder="New slot e.g. B1">
+        <button id="slotBtn" type="button">Add Slot</button>
+      </div>
+      <div class="table-wrap">
+        <table id="users"></table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Action Feedback Popup Modal -->
+  <div id="popupOverlay" class="popup-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+    <div id="popupCard" class="popup-card is-success">
+      <div class="confetti-burst" id="popupBurst" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div id="popupIcon" class="popup-icon" aria-hidden="true">✓</div>
+      <h3 id="popupTitle">Success</h3>
+      <div id="popupBody" class="popup-body"></div>
+      <button id="popupClose" type="button" class="popup-btn">Done</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="msg"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
